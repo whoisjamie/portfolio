@@ -1,0 +1,80 @@
+/* Interactive enhancements are kept separate from the existing terminal theme. */
+.portrait-control { --portrait-size: 112px; width: 100%; display: grid; grid-template-columns: var(--portrait-size) minmax(0, 1fr); align-items: baseline; gap: 8px 16px; }
+.portrait-flip { display: block; width: 112px; height: 112px; border: 0; border-radius: 24px; background: none; cursor: pointer; perspective: 700px; }
+.portrait-faces { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.3,1); }
+.portrait-flip[data-flipped="true"] .portrait-faces { transform: rotateY(180deg); }
+.portrait-front, .portrait-back { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 24px; border: 1px solid var(--c-border-bright); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--glow-lg); overflow: hidden; }
+.portrait-front { color: var(--c-green); font-size: 1.7rem; letter-spacing: -.06em; background: radial-gradient(circle at 30% 20%, #1c3828, #111b15 80%); }
+.portrait-back { transform: rotateY(180deg); }
+.portrait-back img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portrait-hint { grid-row: 2; grid-column: 1; padding: 8px 0; min-height: 44px; background: none; border: 0; cursor: pointer; font-size: .75rem; line-height: 1.5; color: var(--c-green-dim); text-align: center; }
+.portrait-hint:hover, .portrait-hint:focus-visible { color: var(--c-green); text-shadow: var(--glow-sm); }
+.hint-arrow { display: inline-block; }
+/* A brief double beat and a small arrow turn invite interaction without
+   moving the text or continually distracting readers. */
+@keyframes portraitHint { 0%, 28%, 100% { color: var(--c-green-dim); text-shadow: none; } 10%, 20% { color: var(--c-green); text-shadow: var(--glow-sm); } }
+@keyframes hintArrow { 0%, 35%, 100% { transform: rotate(0); } 15% { transform: rotate(35deg); } }
+.pulse-hint { animation: portraitHint 2.8s ease-in-out 3; }
+.pulse-hint .hint-arrow { animation: hintArrow 2.8s ease-in-out 3; }
+.availability-typing { grid-row: 2; grid-column: 2; display: block; min-width: 0; padding: 8px 0; align-self: baseline; }
+@keyframes availabilityType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.availability-typing { animation: availabilityType 1.5s steps(var(--typing-steps), end) .2s both; }
+.project-visual.app-icon .project-art img { width: 144px; height: 144px; border-radius: 20px; }
+
+.resume-picker { position: relative; align-self: flex-start; max-width: 100%; }
+.resume-picker summary { cursor: pointer; list-style: none; }
+.resume-picker summary::-webkit-details-marker { display: none; }
+.resume-picker[open] summary { border-color: var(--c-green); }
+.resume-options { position: absolute; top: calc(100% + 8px); left: 0; z-index: 10; width: max(100%, 220px); max-width: calc(100vw - 40px); padding: 12px; border: 1px solid var(--c-border-bright); border-radius: 6px; background: #111b15; box-shadow: 0 12px 36px #0009; }
+.resume-options > p { padding: 0 8px 6px; }
+.resume-options a { display: flex; justify-content: space-between; gap: 24px; align-items: center; min-height: 46px; padding: 10px 8px; font-family: var(--font-body); color: var(--c-text-bright); border-radius: 4px; }
+.resume-options a:hover { background: #203529; color: var(--c-green); }
+.hero-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+.hero-contact > a { display: inline-flex; align-items: center; min-height: 44px; }
+.copy-email { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.copy-status:empty { display: none; }
+.copy-fallback { width: 100%; padding: 10px; min-width: 0; background: var(--c-bg2); border: 1px solid var(--c-border); font-family: var(--font-body); font-size: 1rem; }
+
+/* Behind all reading content, never an overlay or pointer target. JS also hides
+   it when the pointer reaches text/cards; touch/reduced-motion need no tracking. */
+.cursor-glow { position: fixed; top: 0; left: 0; width: 360px; height: 360px; border-radius: 50%; pointer-events: none; z-index: -1; opacity: 0; background: radial-gradient(circle, #42ff8724 0%, #42ff870c 38%, transparent 70%); transition: opacity .15s; }
+
+.project-status.live, .project-status.livePublished { color: var(--c-green); }
+.screenshot-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.screenshot-gallery figure { min-width: 0; margin: 0; }
+.screenshot-trigger { position: relative; width: 100%; display: grid; place-items: center; padding: 16px; background: #131d18; border: 1px solid var(--c-border-dim); border-radius: 8px; cursor: zoom-in; }
+.screenshot-trigger:hover { border-color: var(--c-border-bright); }
+.screenshot-trigger img { width: 100%; height: 310px; object-fit: contain; }
+.screenshot-gallery figcaption { margin-top: 10px; font-family: var(--font-body); color: var(--c-text-dim); font-size: .9rem; line-height: 1.6; }
+.enlarge-mark { position: absolute; right: 10px; top: 10px; background: #111b15; color: var(--c-green); border: 1px solid var(--c-border); border-radius: 4px; padding: 3px 8px; }
+.screenshot-gallery .landscape-shot { grid-column: span 2; }
+.screenshot-dialog { margin: auto; width: min(1100px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 16px; border: 1px solid var(--c-border-bright); border-radius: 10px; background: #101713; color: var(--c-text-bright); }
+.screenshot-dialog::backdrop { background: #020805df; }
+.screenshot-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; font-family: var(--font-body); }
+.screenshot-dialog header button { flex-shrink: 0; }
+.screenshot-full { max-height: calc(100dvh - 160px); overflow: auto; text-align: center; }
+.screenshot-full img { display: block; margin: auto; width: auto; max-width: 100%; max-height: calc(100dvh - 164px); object-fit: contain; }
+.screenshot-original { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
+
+@media (max-width: 699px) {
+  .screenshot-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .screenshot-trigger { padding: 8px; }
+  .screenshot-trigger img { height: 240px; }
+  .screenshot-gallery .landscape-shot { grid-column: 1 / -1; }
+  .screenshot-dialog { padding: 12px; }
+  .screenshot-dialog header { align-items: flex-start; font-size: .9rem; gap: 12px; }
+  .resume-options { position: static; margin-top: 8px; width: 100%; }
+}
+@media (max-width: 359px) {
+  .portrait-control { --portrait-size: 96px; column-gap: 10px; }
+  .portrait-flip { width: 96px; height: 96px; }
+  .hero-brandline .availability { font-size: .75rem; }
+  .screenshot-gallery { grid-template-columns: 1fr; }
+  .screenshot-trigger img { height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-faces { transition: none; }
+  .pulse-hint, .pulse-hint .hint-arrow, .availability-typing { animation: none; }
+  .cursor-glow { display: none; }
+}
+@media (hover: none), (pointer: coarse) { .cursor-glow { display: none; } }

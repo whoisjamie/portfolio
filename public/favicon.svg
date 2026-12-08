@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="20" fill="#111714"/>
+  <rect x="5" y="5" width="118" height="118" rx="16" fill="none" stroke="#3ddc84" stroke-width="2"/>
+  <text x="64" y="74" fill="#3ddc84" font-family="monospace" font-weight="700" font-size="33" text-anchor="middle">J10X</text>
+</svg>
