@@ -91,11 +91,11 @@ def build(data, lang, font_dir):
     styles = {
         'name': ParagraphStyle('name', fontName='ResumeArial-Bold', fontSize=22, leading=26, spaceAfter=4, textColor=colors.HexColor('#10251b')),
         'role': ParagraphStyle('role', fontName='ResumeArial-Bold', fontSize=11, leading=15, spaceAfter=5),
-        'contact': ParagraphStyle('contact', fontName='ResumeArial', fontSize=8.8, leading=12, spaceAfter=3),
-        'section': ParagraphStyle('section', fontName='ResumeArial-Bold', fontSize=10, leading=13, spaceBefore=9, spaceAfter=5, textColor=colors.HexColor('#17603b'), keepWithNext=True),
+        'contact': ParagraphStyle('contact', fontName='ResumeArial', fontSize=8.8, leading=12, spaceAfter=2),
+        'section': ParagraphStyle('section', fontName='ResumeArial-Bold', fontSize=10, leading=13, spaceBefore=4, spaceAfter=3, textColor=colors.HexColor('#17603b'), keepWithNext=True),
         'heading': ParagraphStyle('heading', fontName='ResumeArial-Bold', fontSize=9.3, leading=12, spaceAfter=3, keepWithNext=True),
-        'body': ParagraphStyle('body', fontName='ResumeArial', fontSize=9.1, leading=12.3, spaceAfter=4),
-        'bullet': ParagraphStyle('bullet', fontName='ResumeArial', fontSize=9.1, leading=12.3, leftIndent=9, firstLineIndent=-8, spaceAfter=3),
+        'body': ParagraphStyle('body', fontName='ResumeArial', fontSize=9.1, leading=10, spaceAfter=2),
+        'bullet': ParagraphStyle('bullet', fontName='ResumeArial', fontSize=9.1, leading=10, leftIndent=9, firstLineIndent=-8, spaceAfter=2),
     }
     story = []
 
@@ -150,8 +150,8 @@ def build(data, lang, font_dir):
     add(' | '.join(t['languageLevels']))
     add(t['availability'])
 
-    doc = SimpleDocTemplate(str(output), pagesize=A4, rightMargin=40, leftMargin=40,
-                            topMargin=29, bottomMargin=27, title=f"{profile['name']} - {t['title']}", author=profile['name'], lang=lang)
+    doc = SimpleDocTemplate(str(output), pagesize=A4, rightMargin=26, leftMargin=26,
+                            topMargin=20, bottomMargin=20, title=f"{profile['name']} - {t['title']}", author=profile['name'], lang=lang)
     doc.build(story)
     validate(output, data, lang)
     copyfile(output, ROOT / 'public' / output.name)

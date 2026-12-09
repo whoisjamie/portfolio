@@ -8,8 +8,8 @@ export default function NavBar({ activeTab, lang, onLangChange }: {
 }) {
   const { play, muted, toggle } = useSound();
   return <header className="site-header">
-    <a className="brand-link" href={sectionPath(lang)} aria-label="Jamie10X">
-      <img src="/favicon.svg" alt="" width={26} height={26} /><span>JAMIE10X</span>
+    <a className="brand-link" href={sectionPath(lang)} aria-label="whoisjamie">
+      <img src="/favicon.svg" alt="" width={26} height={26} /><span>WHOISJAMIE</span>
     </a>
     <nav className="desktop-nav" aria-label={CONTENT[lang].navigation}>
       {TABS.map(tab => <a key={tab} className={`nav-tab ${activeTab === tab ? 'active' : ''}`}

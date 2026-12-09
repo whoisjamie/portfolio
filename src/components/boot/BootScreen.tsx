@@ -20,7 +20,7 @@ export default function BootScreen({ lang, onBoot }: { lang: Lang; onBoot: () =>
     <GridBg />
     <div className="boot-content">
       <img src="/favicon.svg" width={76} height={76} alt="" />
-      <p className="eyebrow">Jamie10X</p>
+      <p className="eyebrow">whoisjamie</p>
       <div className="glass-panel panel-body boot-lines" aria-hidden="true">
         {t.boot.slice(0, visible).map(line => <p key={line}>{line}</p>)}
       </div>

@@ -40,7 +40,7 @@ export default function HomeSection({ lang }: { lang: Lang }) {
             </dl>
             <div className="line-h" />
             <a className="current-role" href={`${sectionPath(lang, 'About')}#experience`}><span className="eyebrow">{u.current}</span><strong>{t.softwareEngineer}</strong><span className="small-note">{CAREER.tarmoqda.start} — {t.present} · KMP</span><span className="text-link">{t.experience} →</span></a>
-            <div className="flex items-center gap-2" aria-hidden="true"><span className="small-note">jamie10x@portfolio:~$</span><CursorBlink /></div>
+            <div className="flex items-center gap-2" aria-hidden="true"><span className="small-note">whoisjamie@portfolio:~$</span><CursorBlink /></div>
           </div>
         </section>
         <p className="small-note">{t.since} · {t.location}</p>

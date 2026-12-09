@@ -13,7 +13,7 @@ export function Badges({ items }: { items: readonly string[] }) {
 export function TerminalHeader({ file }: { file: string }) {
   return <div className="terminal-header">
     <span className="terminal-dots" aria-hidden="true"><i /><i /><i /></span>
-    <span>{file} — jamie10x@portfolio</span>
+    <span>{file} — whoisjamie@portfolio</span>
   </div>;
 }
 

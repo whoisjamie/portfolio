@@ -5,7 +5,7 @@ import { LANGS, localizedPath, pageMeta, SITE_URL } from '@/lib/routes';
 export function usePageMetadata(path: string) {
   useEffect(() => {
     const meta = pageMeta(path);
-    const title = meta.valid ? meta.title : '404 — Jamie10X';
+    const title = meta.valid ? meta.title : '404 — whoisjamie';
     document.documentElement.lang = meta.lang;
     document.title = title;
     const setMeta = (selector: string, content: string) => document.querySelector(selector)?.setAttribute('content', content);

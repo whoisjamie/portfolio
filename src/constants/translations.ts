@@ -1,10 +1,10 @@
 export type Lang = "en" | "uz" | "ru";
 export const TABS = ["Home", "About", "Projects", "Skills", "Contact"] as const;
 export type Tab = (typeof TABS)[number];
-export const PROMPT = "jamie10x@portfolio:~$";
+export const PROMPT = "whoisjamie@portfolio:~$";
 export const PROFILE = {
   name: "Jamshidbek Boynazarov",
-  brand: "Jamie10X",
+  brand: "whoisjamie",
   website: "https://jamshiddev.uz",
   email: "jamshidboynzarov0@gmail.com",
   phone: "+998 91 347 10 23",
@@ -108,7 +108,7 @@ export const CONTENT: Record<Lang, Content> = {
     contact: "Let’s build something useful", contactIntro: "For Android and software engineering roles, freelance projects, or technical collaboration, email is the best way to reach me.",
     email: "Email", phone: "Phone", locationLabel: "Location", preferred: "Preferred contact", profiles: "GitHub / Coding profiles",
     coffee: "Buy me a coffee", contactFooter: "Based in Uzbekistan. Open to working internationally.",
-    boot: ["Initializing Jamie10X...", "Loading Android stack...", "Loading projects...", "Ready."], enter: "Enter portfolio", skipBoot: "Skip introduction",
+    boot: ["Initializing whoisjamie...", "Loading Android stack...", "Loading projects...", "Ready."], enter: "Enter portfolio", skipBoot: "Skip introduction",
   },
   uz: {
     nav: { Home: "Bosh sahifa", About: "Haqimda", Projects: "Loyihalar", Skills: "Ko‘nikmalar", Contact: "Aloqa" },
@@ -168,7 +168,7 @@ export const CONTENT: Record<Lang, Content> = {
     contact: "Birga foydali mahsulot yarataylik", contactIntro: "Android va dasturiy ta’minot muhandisligi lavozimlari, frilans loyihalar yoki texnik hamkorlik uchun email orqali bog‘laning.",
     email: "Email", phone: "Telefon", locationLabel: "Manzil", preferred: "Afzal aloqa usuli", profiles: "GitHub / Dasturlash profillari",
     coffee: "Qahva bilan qo‘llab-quvvatlash", contactFooter: "O‘zbekistondaman. Xalqaro hamkorlik uchun ochiqman.",
-    boot: ["Jamie10X ishga tushmoqda...", "Android vositalari yuklanmoqda...", "Loyihalar yuklanmoqda...", "Tayyor."], enter: "Portfolioga kirish", skipBoot: "Kirishni o‘tkazib yuborish",
+    boot: ["whoisjamie ishga tushmoqda...", "Android vositalari yuklanmoqda...", "Loyihalar yuklanmoqda...", "Tayyor."], enter: "Portfolioga kirish", skipBoot: "Kirishni o‘tkazib yuborish",
   },
   ru: {
     nav: { Home: "Главная", About: "Обо мне", Projects: "Проекты", Skills: "Навыки", Contact: "Контакты" },
@@ -228,6 +228,6 @@ export const CONTENT: Record<Lang, Content> = {
     contact: "Давайте создадим полезный продукт", contactIntro: "По поводу позиций в Android и программной инженерии, фриланс-проектов и технического сотрудничества лучше всего связаться со мной по email.",
     email: "Email", phone: "Телефон", locationLabel: "Город", preferred: "Предпочитаю связь по", profiles: "GitHub / Профили разработчика",
     coffee: "Угостить меня кофе", contactFooter: "Живу в Узбекистане. Открыт к международному сотрудничеству.",
-    boot: ["Запускаю Jamie10X...", "Загружаю Android-стек...", "Загружаю проекты...", "Готово."], enter: "Открыть портфолио", skipBoot: "Пропустить вступление",
+    boot: ["Запускаю whoisjamie...", "Загружаю Android-стек...", "Загружаю проекты...", "Готово."], enter: "Открыть портфолио", skipBoot: "Пропустить вступление",
   },
 };
