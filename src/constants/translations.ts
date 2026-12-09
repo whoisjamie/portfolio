@@ -6,7 +6,7 @@ export const PROFILE = {
   name: "Jamshidbek Boynazarov",
   brand: "whoisjamie",
   website: "https://jamshiddev.uz",
-  email: "jamshidboynzarov0@gmail.com",
+  email: "jamshidboynazarov0@gmail.com",
   phone: "+998 91 347 10 23",
   phoneHref: "tel:+998913471023",
   photo: "/me3.png",
